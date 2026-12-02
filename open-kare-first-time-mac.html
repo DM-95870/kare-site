@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Open Kare the first time on Mac (“Apple could not verify”) | Kare</title><meta name="description" content="Kare is not notarized by Apple yet, so macOS may refuse to open it the first time. Four short steps with Open Anyway, plus an optional Terminal command.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kare", "description": "Kare copies the text and tables of anything on your Mac's screen, ready to paste: one value per cell in Excel or Numbers. 100% on your Mac, no account.", "url": "https://kare.dmparis.fr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later (Apple silicon)", "inLanguage": ["en", "fr", "de", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "ko"], "downloadUrl": "https://github.com/DM-95870/kare-site/releases/download/v1.43/Kare-1.43.dmg", "offers": {"@type": "Offer", "price": "1", "priceCurrency": "EUR"}}</script><style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kare", "description": "Kare copies the text and tables of anything on your Mac's screen, ready to paste: one value per cell in Excel or Numbers. 100% on your Mac, no account.", "url": "https://kare.dmparis.fr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later (Apple silicon)", "inLanguage": ["en", "fr", "de", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "ko"], "downloadUrl": "https://github.com/DM-95870/kare-site/releases/download/v1.44/Kare-1.44.dmg", "offers": {"@type": "Offer", "price": "1", "priceCurrency": "EUR"}}</script><style>
 :root { --fond: #f4f4f6; --carte: #fff; --texte: #111; --doux: #555; --trait: #111; }
 @media (prefers-color-scheme: dark) { :root { --fond: #0d0d10; --carte: #18181c; --texte: #f2f2f2; --doux: #b0b0b8; --trait: #f2f2f2; } }
 * { box-sizing: border-box; }
@@ -82,6 +82,7 @@ footer { color: var(--doux); font-size: 14px; }
 <nav class="langues"><a href="#en" data-l="en">English</a><a href="#fr" data-l="fr">Français</a><a href="#de" data-l="de">Deutsch</a><a href="#es" data-l="es">Español</a><a href="#it" data-l="it">Italiano</a><a href="#pt-BR" data-l="pt-BR">Português</a><a href="#nl" data-l="nl">Nederlands</a><a href="#ja" data-l="ja">日本語</a><a href="#zh-Hans" data-l="zh-Hans">简体中文</a><a href="#ko" data-l="ko">한국어</a></nav>
 <nav></nav>
 <section>
+<div lang="en">
 <h2>Open Kare the first time on your Mac</h2>
 <p>Kare is not notarized by Apple yet. Notarization is part of Apple&#x27;s developer program, which costs $99 a year, and it is planned. Until then, macOS may refuse to open Kare the first time. It takes four steps, once.</p>
 <h3>The four steps</h3>
@@ -92,9 +93,10 @@ footer { color: var(--doux); font-size: 14px; }
 <p>Skip this if the steps above worked. Otherwise, this command removes the quarantine flag that macOS puts on downloaded apps, and Kare then opens normally: <code>xattr -dr com.apple.quarantine /Applications/Kare.app</code></p>
 <h3>Is it safe?</h3>
 <p>Kare reads the text on your Mac, with macOS&#x27;s own text recognition, and sends nothing anywhere. Opening an app this way is your decision: do it only for an app you trust, downloaded from its official link.</p>
-<p><a class="bouton" href="https://github.com/DM-95870/kare-site/releases/download/v1.43/Kare-1.43.dmg">Download Kare for Mac</a></p>
+<p><a class="bouton" href="https://github.com/DM-95870/kare-site/releases/download/v1.44/Kare-1.44.dmg">Download Kare for Mac</a></p>
 <h3>Questions</h3>
 <h3>Why does macOS say Apple could not verify Kare?</h3><p>Because Kare is not notarized by Apple yet. It means Apple has not checked this app, not that a problem was found in it.</p><h3>Do I have to do this every time?</h3><p>No. Only the first time: macOS remembers your choice.</p><h3>Will Kare be notarized?</h3><p>Yes, it is planned. These steps should then no longer be needed.</p>
+</div>
 <footer><a href="index.html">Home</a> · <a href="tableaux.html">Tables from PDFs</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="assistance.html">Support</a> · <a href="confidentialite.html">Privacy</a> · <a href="mentions.html">Legal notice and terms</a> · <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a></footer>
 </section>
 
