@@ -54,6 +54,50 @@ nav a[data-l] { cursor: pointer; }
 .fonctions b { display: block; margin-bottom: 2px; }
 img.vue { width: 100%; height: auto; border: 2px solid var(--trait); box-shadow: 5px 5px 0 var(--trait); margin: 14px 0 6px; }
 footer { color: var(--doux); font-size: 14px; }
+.hero { font-size: 38px; line-height: 1.12; margin: 0 0 12px; text-wrap: balance; }
+.appels { display: flex; flex-wrap: wrap; gap: 16px 20px; margin: 18px 0 16px; }
+.bouton.second { background: var(--carte); color: var(--texte); }
+section h2:not(:first-child) { margin-top: 34px; }
+.fonctions.deux { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+#debut:not([hidden]) ~ .telecharger { display: none; }
+.fort { border-left: 5px solid var(--trait); padding: 2px 0 2px 16px; margin: 22px 0; }
+.lien { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+.debut { border: 2px solid var(--trait); padding: 10px 14px; font-weight: 600; }
+.debut a { font-weight: 400; }
+.jauge { display: none; gap: 6px; margin: 18px 0 4px; }
+.jauge i { flex: 1; height: 8px; border: 1.5px solid var(--trait); }
+.jauge i.ok { background: var(--trait); }
+.pas { border-top: 1.5px solid var(--trait); padding: 16px 0 20px; }
+.pas h3 { font: 700 24px "New York", Georgia, serif; margin: 2px 0 8px; }
+.pas:focus { outline: none; }
+.guide-js .jauge { display: flex; }
+.guide-js .pas { display: none; border-top: 0; }
+.guide-js .pas.ici { display: block; }
+.boutons { display: none; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.guide-js .boutons { display: flex; }
+button.bouton { font: 600 17px -apple-system, sans-serif; cursor: pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #2f7de1; outline-offset: 3px; }
+details { margin-top: 14px; }
+summary { cursor: pointer; font-weight: 600; }
+.mac { background: #dfe3ea; color: #111; border: 1.5px solid var(--trait); padding: 22px 14px; margin: 16px 0; display: flex; justify-content: center; font-size: 14px; line-height: 1.35; }
+.fen { background: #fff; border-radius: 12px; box-shadow: 0 6px 22px rgba(0,0,0,.25); padding: 18px; width: 100%; max-width: 280px; text-align: center; }
+.fen b { display: block; margin-bottom: 6px; }
+.fen p { margin: 0 0 12px; font-size: 12.5px; }
+.fen.large { max-width: 430px; text-align: left; }
+.b { display: block; border-radius: 7px; background: #e4e4e8; padding: 7px 10px; margin-top: 8px; text-align: center; }
+.b.non { color: #6b6b72; text-decoration: line-through; }
+.b.oui { background: #1768d6; color: #fff; font-weight: 600; outline: 3px solid #ffb000; outline-offset: 2px; }
+.rang { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rang .b { flex: none; margin: 0; }
+.glisse { display: flex; align-items: center; justify-content: space-around; gap: 10px; font-weight: 600; }
+.glisse span { text-align: center; }
+.glisse .icone { width: 60px; height: 60px; background: #fff; color: #111; border-color: #111; box-shadow: none; display: block; margin: 0 auto 6px; }
+.dossier { display: block; width: 64px; height: 48px; background: #6fb3ee; border-radius: 6px; margin: 6px auto 12px; outline: 3px solid #ffb000; outline-offset: 3px; }
+.fleche { font-size: 34px; }
+.mini { border-collapse: collapse; background: #fff; }
+.mini td { border: 1px solid #9aa; padding: 4px 12px; }
+.trace { outline: 2px dashed #111; outline-offset: 6px; }
+@media (max-width: 520px) { .hero { font-size: 30px; } section { padding: 18px 16px; } .rang { flex-direction: column; align-items: stretch; } }
 </style><script>
 (function () {
   var codes = ["en", "fr", "de", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "ko"], d = document.documentElement, l = null;
@@ -74,6 +118,37 @@ footer { color: var(--doux); font-size: 14px; }
     e.preventDefault();
     var x = a.getAttribute('data-l'); d.setAttribute('data-l', x); d.lang = x;
     try { localStorage.setItem('kare-langue', x); } catch (e2) {}
+  });
+})();
+</script><script>
+(function () {
+  var dmg = "https://github.com/DM-95870/kare-site/releases/download/v1.46/Kare-1.46.dmg", guides = {"en": "open-kare-first-time-mac.html", "fr": "installer-kare-mac.html", "de": "kare-installieren-mac.html", "es": "instalar-kare-mac.html", "it": "installare-kare-mac.html", "pt-BR": "instalar-kare-mac-pt.html", "nl": "kare-installeren-mac.html", "ja": "install-kare-mac-ja.html", "zh-Hans": "install-kare-mac-zh.html", "ko": "install-kare-mac-ko.html"}, d = document;
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.bouton');
+    if (!a || a.href !== dmg || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var s = a.closest('[lang]'), l = s && s !== d.documentElement ? s.lang : 'en';
+    e.preventDefault(); location.href = (guides[l] || guides.en) + '?dl=1';
+  });
+  d.addEventListener('DOMContentLoaded', function () {
+    var g = d.getElementById('guide'); if (!g) return;
+    var pas = [].slice.call(g.querySelectorAll('.pas')), j = g.querySelectorAll('.jauge i'), n = 0;
+    function montrer(k, viser) {
+      n = Math.max(0, Math.min(pas.length - 1, k));
+      pas.forEach(function (p, i) { p.classList.toggle('ici', i === n); });
+      [].forEach.call(j, function (x, i) { x.classList.toggle('ok', i <= n); });
+      g.querySelector('.telecharger').hidden = n > 0;
+      if (viser) { pas[n].focus({ preventScroll: true }); g.querySelector('.jauge').scrollIntoView({ block: 'start' }); }
+    }
+    g.classList.add('guide-js'); montrer(0, false);
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-pas]');
+      if (b) montrer(n + Number(b.getAttribute('data-pas')), true);
+    });
+    if (/[?&]dl=1/.test(location.search)) {
+      d.getElementById('debut').hidden = false;
+      history.replaceState(null, '', location.pathname);
+      setTimeout(function () { location.href = dmg; }, 700);
+    }
   });
 })();
 </script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dde7d107d53541c08e54434737170263"}'></script></head>
@@ -103,7 +178,7 @@ footer { color: var(--doux); font-size: 14px; }
 <p>The buyer's e-mail address is used only to send the key and answer requests; it is kept for accounting for the statutory period. To exercise your rights of access, rectification or erasure: <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a>. See also the app's privacy policy.</p>
 <h3>Mediation and disputes</h3>
 <p>In case of dispute, you may use the free services of the consumer mediator: CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice, 14 rue Saint-Jean de Beauregard, 91400 Orsay – cm2c.net. French law applies.</p>
-<p class="date"><a href="index.html">Home</a> · <a href="tableaux.html">Tables from PDFs</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">Support</a> · <a href="confidentialite.html">Privacy</a></p>
+<p class="date"><a href="index.html">Home</a> · <a href="tableaux.html">Tables from PDFs</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">Support</a> · <a href="confidentialite.html">Privacy</a></p>
 </section>
 <section id="fr" lang="fr">
 <h2>Mentions légales et conditions de vente</h2>
@@ -127,7 +202,7 @@ footer { color: var(--doux); font-size: 14px; }
 <p>L'adresse e-mail de l'acheteur sert uniquement à lui envoyer sa clé et à répondre à ses demandes ; elle est conservée pour la comptabilité pendant la durée légale. Pour exercer vos droits d'accès, de rectification ou d'effacement : <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a>. Voir aussi la politique de confidentialité de l'app.</p>
 <h3>Médiation et litiges</h3>
 <p>En cas de litige, vous pouvez recourir gratuitement au médiateur de la consommation : CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice, 14 rue Saint-Jean de Beauregard, 91400 Orsay – cm2c.net. Le droit français est applicable.</p>
-<p class="date"><a href="index.html">Accueil</a> · <a href="tableaux.html">Tableaux des PDF</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">Assistance</a> · <a href="confidentialite.html">Confidentialité</a></p>
+<p class="date"><a href="index.html">Accueil</a> · <a href="tableaux.html">Tableaux des PDF</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">Assistance</a> · <a href="confidentialite.html">Confidentialité</a></p>
 </section>
 <section id="de" lang="de">
 <h2>Legal notice and terms of sale</h2>
@@ -151,7 +226,7 @@ footer { color: var(--doux); font-size: 14px; }
 <p>The buyer's e-mail address is used only to send the key and answer requests; it is kept for accounting for the statutory period. To exercise your rights of access, rectification or erasure: <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a>. See also the app's privacy policy.</p>
 <h3>Mediation and disputes</h3>
 <p>In case of dispute, you may use the free services of the consumer mediator: CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice, 14 rue Saint-Jean de Beauregard, 91400 Orsay – cm2c.net. French law applies.</p>
-<p class="date"><a href="index.html">Startseite</a> · <a href="tableaux.html">Tabellen aus PDFs</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">Support</a> · <a href="confidentialite.html">Datenschutz</a></p>
+<p class="date"><a href="index.html">Startseite</a> · <a href="tableaux.html">Tabellen aus PDFs</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">Support</a> · <a href="confidentialite.html">Datenschutz</a></p>
 </section>
 <section id="es" lang="es">
 <h2>Legal notice and terms of sale</h2>
@@ -175,7 +250,7 @@ footer { color: var(--doux); font-size: 14px; }
 <p>The buyer's e-mail address is used only to send the key and answer requests; it is kept for accounting for the statutory period. To exercise your rights of access, rectification or erasure: <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a>. See also the app's privacy policy.</p>
 <h3>Mediation and disputes</h3>
 <p>In case of dispute, you may use the free services of the consumer mediator: CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice, 14 rue Saint-Jean de Beauregard, 91400 Orsay – cm2c.net. French law applies.</p>
-<p class="date"><a href="index.html">Inicio</a> · <a href="tableaux.html">Tablas desde PDF</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">Soporte</a> · <a href="confidentialite.html">Privacidad</a></p>
+<p class="date"><a href="index.html">Inicio</a> · <a href="tableaux.html">Tablas desde PDF</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">Soporte</a> · <a href="confidentialite.html">Privacidad</a></p>
 </section>
 <section id="it" lang="it">
 <h2>Legal notice and terms of sale</h2>
@@ -199,7 +274,7 @@ footer { color: var(--doux); font-size: 14px; }
 <p>The buyer's e-mail address is used only to send the key and answer requests; it is kept for accounting for the statutory period. To exercise your rights of access, rectification or erasure: <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a>. See also the app's privacy policy.</p>
 <h3>Mediation and disputes</h3>
 <p>In case of dispute, you may use the free services of the consumer mediator: CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice, 14 rue Saint-Jean de Beauregard, 91400 Orsay – cm2c.net. French law applies.</p>
-<p class="date"><a href="index.html">Home</a> · <a href="tableaux.html">Tabelle dai PDF</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">Assistenza</a> · <a href="confidentialite.html">Privacy</a></p>
+<p class="date"><a href="index.html">Home</a> · <a href="tableaux.html">Tabelle dai PDF</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">Assistenza</a> · <a href="confidentialite.html">Privacy</a></p>
 </section>
 <section id="pt-BR" lang="pt-BR">
 <h2>Legal notice and terms of sale</h2>
@@ -223,7 +298,7 @@ footer { color: var(--doux); font-size: 14px; }
 <p>The buyer's e-mail address is used only to send the key and answer requests; it is kept for accounting for the statutory period. To exercise your rights of access, rectification or erasure: <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a>. See also the app's privacy policy.</p>
 <h3>Mediation and disputes</h3>
 <p>In case of dispute, you may use the free services of the consumer mediator: CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice, 14 rue Saint-Jean de Beauregard, 91400 Orsay – cm2c.net. French law applies.</p>
-<p class="date"><a href="index.html">Início</a> · <a href="tableaux.html">Tabelas de PDFs</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">Suporte</a> · <a href="confidentialite.html">Privacidade</a></p>
+<p class="date"><a href="index.html">Início</a> · <a href="tableaux.html">Tabelas de PDFs</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">Suporte</a> · <a href="confidentialite.html">Privacidade</a></p>
 </section>
 <section id="nl" lang="nl">
 <h2>Legal notice and terms of sale</h2>
@@ -247,7 +322,7 @@ footer { color: var(--doux); font-size: 14px; }
 <p>The buyer's e-mail address is used only to send the key and answer requests; it is kept for accounting for the statutory period. To exercise your rights of access, rectification or erasure: <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a>. See also the app's privacy policy.</p>
 <h3>Mediation and disputes</h3>
 <p>In case of dispute, you may use the free services of the consumer mediator: CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice, 14 rue Saint-Jean de Beauregard, 91400 Orsay – cm2c.net. French law applies.</p>
-<p class="date"><a href="index.html">Home</a> · <a href="tableaux.html">Tabellen uit pdf&#x27;s</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">Ondersteuning</a> · <a href="confidentialite.html">Privacy</a></p>
+<p class="date"><a href="index.html">Home</a> · <a href="tableaux.html">Tabellen uit pdf&#x27;s</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">Ondersteuning</a> · <a href="confidentialite.html">Privacy</a></p>
 </section>
 <section id="ja" lang="ja">
 <h2>Legal notice and terms of sale</h2>
@@ -271,7 +346,7 @@ footer { color: var(--doux); font-size: 14px; }
 <p>The buyer's e-mail address is used only to send the key and answer requests; it is kept for accounting for the statutory period. To exercise your rights of access, rectification or erasure: <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a>. See also the app's privacy policy.</p>
 <h3>Mediation and disputes</h3>
 <p>In case of dispute, you may use the free services of the consumer mediator: CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice, 14 rue Saint-Jean de Beauregard, 91400 Orsay – cm2c.net. French law applies.</p>
-<p class="date"><a href="index.html">ホーム</a> · <a href="tableaux.html">PDFの表をコピー</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">サポート</a> · <a href="confidentialite.html">プライバシー</a></p>
+<p class="date"><a href="index.html">ホーム</a> · <a href="tableaux.html">PDFの表をコピー</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">サポート</a> · <a href="confidentialite.html">プライバシー</a></p>
 </section>
 <section id="zh-Hans" lang="zh-Hans">
 <h2>Legal notice and terms of sale</h2>
@@ -295,7 +370,7 @@ footer { color: var(--doux); font-size: 14px; }
 <p>The buyer's e-mail address is used only to send the key and answer requests; it is kept for accounting for the statutory period. To exercise your rights of access, rectification or erasure: <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a>. See also the app's privacy policy.</p>
 <h3>Mediation and disputes</h3>
 <p>In case of dispute, you may use the free services of the consumer mediator: CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice, 14 rue Saint-Jean de Beauregard, 91400 Orsay – cm2c.net. French law applies.</p>
-<p class="date"><a href="index.html">首页</a> · <a href="tableaux.html">PDF 表格</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">支持</a> · <a href="confidentialite.html">隐私</a></p>
+<p class="date"><a href="index.html">首页</a> · <a href="tableaux.html">PDF 表格</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">支持</a> · <a href="confidentialite.html">隐私</a></p>
 </section>
 <section id="ko" lang="ko">
 <h2>Legal notice and terms of sale</h2>
@@ -319,7 +394,7 @@ footer { color: var(--doux); font-size: 14px; }
 <p>The buyer's e-mail address is used only to send the key and answer requests; it is kept for accounting for the statutory period. To exercise your rights of access, rectification or erasure: <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a>. See also the app's privacy policy.</p>
 <h3>Mediation and disputes</h3>
 <p>In case of dispute, you may use the free services of the consumer mediator: CM2C – Centre de la Médiation de la Consommation de Conciliateurs de Justice, 14 rue Saint-Jean de Beauregard, 91400 Orsay – cm2c.net. French law applies.</p>
-<p class="date"><a href="index.html">홈</a> · <a href="tableaux.html">PDF의 표</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">지원</a> · <a href="confidentialite.html">개인정보</a></p>
+<p class="date"><a href="index.html">홈</a> · <a href="tableaux.html">PDF의 표</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">지원</a> · <a href="confidentialite.html">개인정보</a></p>
 </section>
 
 </main></body></html>

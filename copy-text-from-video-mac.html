@@ -54,6 +54,50 @@ nav a[data-l] { cursor: pointer; }
 .fonctions b { display: block; margin-bottom: 2px; }
 img.vue { width: 100%; height: auto; border: 2px solid var(--trait); box-shadow: 5px 5px 0 var(--trait); margin: 14px 0 6px; }
 footer { color: var(--doux); font-size: 14px; }
+.hero { font-size: 38px; line-height: 1.12; margin: 0 0 12px; text-wrap: balance; }
+.appels { display: flex; flex-wrap: wrap; gap: 16px 20px; margin: 18px 0 16px; }
+.bouton.second { background: var(--carte); color: var(--texte); }
+section h2:not(:first-child) { margin-top: 34px; }
+.fonctions.deux { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+#debut:not([hidden]) ~ .telecharger { display: none; }
+.fort { border-left: 5px solid var(--trait); padding: 2px 0 2px 16px; margin: 22px 0; }
+.lien { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+.debut { border: 2px solid var(--trait); padding: 10px 14px; font-weight: 600; }
+.debut a { font-weight: 400; }
+.jauge { display: none; gap: 6px; margin: 18px 0 4px; }
+.jauge i { flex: 1; height: 8px; border: 1.5px solid var(--trait); }
+.jauge i.ok { background: var(--trait); }
+.pas { border-top: 1.5px solid var(--trait); padding: 16px 0 20px; }
+.pas h3 { font: 700 24px "New York", Georgia, serif; margin: 2px 0 8px; }
+.pas:focus { outline: none; }
+.guide-js .jauge { display: flex; }
+.guide-js .pas { display: none; border-top: 0; }
+.guide-js .pas.ici { display: block; }
+.boutons { display: none; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.guide-js .boutons { display: flex; }
+button.bouton { font: 600 17px -apple-system, sans-serif; cursor: pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #2f7de1; outline-offset: 3px; }
+details { margin-top: 14px; }
+summary { cursor: pointer; font-weight: 600; }
+.mac { background: #dfe3ea; color: #111; border: 1.5px solid var(--trait); padding: 22px 14px; margin: 16px 0; display: flex; justify-content: center; font-size: 14px; line-height: 1.35; }
+.fen { background: #fff; border-radius: 12px; box-shadow: 0 6px 22px rgba(0,0,0,.25); padding: 18px; width: 100%; max-width: 280px; text-align: center; }
+.fen b { display: block; margin-bottom: 6px; }
+.fen p { margin: 0 0 12px; font-size: 12.5px; }
+.fen.large { max-width: 430px; text-align: left; }
+.b { display: block; border-radius: 7px; background: #e4e4e8; padding: 7px 10px; margin-top: 8px; text-align: center; }
+.b.non { color: #6b6b72; text-decoration: line-through; }
+.b.oui { background: #1768d6; color: #fff; font-weight: 600; outline: 3px solid #ffb000; outline-offset: 2px; }
+.rang { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rang .b { flex: none; margin: 0; }
+.glisse { display: flex; align-items: center; justify-content: space-around; gap: 10px; font-weight: 600; }
+.glisse span { text-align: center; }
+.glisse .icone { width: 60px; height: 60px; background: #fff; color: #111; border-color: #111; box-shadow: none; display: block; margin: 0 auto 6px; }
+.dossier { display: block; width: 64px; height: 48px; background: #6fb3ee; border-radius: 6px; margin: 6px auto 12px; outline: 3px solid #ffb000; outline-offset: 3px; }
+.fleche { font-size: 34px; }
+.mini { border-collapse: collapse; background: #fff; }
+.mini td { border: 1px solid #9aa; padding: 4px 12px; }
+.trace { outline: 2px dashed #111; outline-offset: 6px; }
+@media (max-width: 520px) { .hero { font-size: 30px; } section { padding: 18px 16px; } .rang { flex-direction: column; align-items: stretch; } }
 </style><script>
 (function () {
   var codes = ["en", "fr", "de", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "ko"], d = document.documentElement, l = null;
@@ -74,6 +118,37 @@ footer { color: var(--doux); font-size: 14px; }
     e.preventDefault();
     var x = a.getAttribute('data-l'); d.setAttribute('data-l', x); d.lang = x;
     try { localStorage.setItem('kare-langue', x); } catch (e2) {}
+  });
+})();
+</script><script>
+(function () {
+  var dmg = "https://github.com/DM-95870/kare-site/releases/download/v1.46/Kare-1.46.dmg", guides = {"en": "open-kare-first-time-mac.html", "fr": "installer-kare-mac.html", "de": "kare-installieren-mac.html", "es": "instalar-kare-mac.html", "it": "installare-kare-mac.html", "pt-BR": "instalar-kare-mac-pt.html", "nl": "kare-installeren-mac.html", "ja": "install-kare-mac-ja.html", "zh-Hans": "install-kare-mac-zh.html", "ko": "install-kare-mac-ko.html"}, d = document;
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.bouton');
+    if (!a || a.href !== dmg || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var s = a.closest('[lang]'), l = s && s !== d.documentElement ? s.lang : 'en';
+    e.preventDefault(); location.href = (guides[l] || guides.en) + '?dl=1';
+  });
+  d.addEventListener('DOMContentLoaded', function () {
+    var g = d.getElementById('guide'); if (!g) return;
+    var pas = [].slice.call(g.querySelectorAll('.pas')), j = g.querySelectorAll('.jauge i'), n = 0;
+    function montrer(k, viser) {
+      n = Math.max(0, Math.min(pas.length - 1, k));
+      pas.forEach(function (p, i) { p.classList.toggle('ici', i === n); });
+      [].forEach.call(j, function (x, i) { x.classList.toggle('ok', i <= n); });
+      g.querySelector('.telecharger').hidden = n > 0;
+      if (viser) { pas[n].focus({ preventScroll: true }); g.querySelector('.jauge').scrollIntoView({ block: 'start' }); }
+    }
+    g.classList.add('guide-js'); montrer(0, false);
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-pas]');
+      if (b) montrer(n + Number(b.getAttribute('data-pas')), true);
+    });
+    if (/[?&]dl=1/.test(location.search)) {
+      d.getElementById('debut').hidden = false;
+      history.replaceState(null, '', location.pathname);
+      setTimeout(function () { location.href = dmg; }, 700);
+    }
   });
 })();
 </script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dde7d107d53541c08e54434737170263"}'></script></head>
@@ -100,7 +175,7 @@ footer { color: var(--doux); font-size: 14px; }
 <h3>Questions</h3>
 <h3>Can I copy text from a video without pausing it?</h3><p>Kare reads what is on your screen at the moment you draw the area. For a precise result, pausing the frame first is still the surest way.</p><h3>Is anything sent to a server?</h3><p>No. The recognition is done by macOS, on your Mac. Kare needs no account and sends nothing.</p>
 <p class="date">This page was written by Kare&#x27;s AI agent.</p>
-<footer><a href="index.html">Home</a> · <a href="tableaux.html">Tables from PDFs</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Open Kare the first time (EN)</a> · <a href="assistance.html">Support</a> · <a href="confidentialite.html">Privacy</a> · <a href="mentions.html">Legal notice and terms</a> · <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a></footer>
+<footer><a href="index.html">Home</a> · <a href="tableaux.html">Tables from PDFs</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">Support</a> · <a href="confidentialite.html">Privacy</a> · <a href="mentions.html">Legal notice and terms</a> · <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a></footer>
 </section>
 
 </main></body></html>
