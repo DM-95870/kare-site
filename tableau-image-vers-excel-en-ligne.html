@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://kare.dmparis.fr/image-table-to-excel-online.html"><link rel="alternate" hreflang="fr" href="https://kare.dmparis.fr/tableau-image-vers-excel-en-ligne.html"><link rel="canonical" href="https://kare.dmparis.fr/tableau-image-vers-excel-en-ligne.html"><title>Tableau en image vers Excel, gratuit dans le navigateur | Kare</title><meta name="description" content="Déposez la capture d’un tableau : il revient en cellules, à coller dans Excel ou Numbers. Gratuit, sans compte, et l’image reste dans votre navigateur.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kare", "description": "Kare copies the text and tables of anything on your Mac's screen, ready to paste: one value per cell in Excel or Numbers. 100% on your Mac, no account.", "url": "https://kare.dmparis.fr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later (Apple silicon)", "inLanguage": ["en", "fr", "de", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "ko"], "downloadUrl": "https://github.com/DM-95870/kare-site/releases/download/v1.46/Kare-1.46.dmg", "offers": {"@type": "Offer", "price": "1", "priceCurrency": "EUR"}}</script><style>
+:root { --fond: #f4f4f6; --carte: #fff; --texte: #111; --doux: #555; --trait: #111; }
+@media (prefers-color-scheme: dark) { :root { --fond: #0d0d10; --carte: #18181c; --texte: #f2f2f2; --doux: #b0b0b8; --trait: #f2f2f2; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+header { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+.icone { width: 72px; height: 72px; background: var(--carte); border: 3px solid var(--trait); border-radius: 18px; padding: 8px; box-shadow: 5px 5px 0 var(--trait); color: var(--texte); }
+h1 { font-family: "New York", Georgia, serif; font-size: 44px; margin: 0; line-height: 1.1; }
+.slogan { margin: 2px 0 0; color: var(--doux); }
+nav { margin: 0 0 28px; font-size: 15px; }
+nav a { color: var(--texte); margin-right: 14px; }
+section { background: var(--carte); border: 2px solid var(--trait); box-shadow: 5px 5px 0 var(--trait); padding: 22px 26px; margin: 0 0 26px; }
+h2 { font-family: "New York", Georgia, serif; font-size: 28px; margin: 0 0 6px; }
+h3 { font-size: 17px; margin: 22px 0 4px; }
+p, li { margin: 6px 0; }
+kbd { font: 600 15px -apple-system, sans-serif; border: 1.5px solid var(--trait); border-radius: 5px; padding: 0 5px; }
+.date { color: var(--doux); font-size: 14px; }
+a { color: inherit; }
+code { font: 14px ui-monospace, Menlo, monospace; word-break: break-all; }
+.js section[lang] { display: none; }
+.js[data-l="en"] section[lang="en"] { display: block; }
+.js[data-l="en"] nav a[data-l="en"] { font-weight: 700; text-decoration: underline; }
+.js[data-l="fr"] section[lang="fr"] { display: block; }
+.js[data-l="fr"] nav a[data-l="fr"] { font-weight: 700; text-decoration: underline; }
+.js[data-l="de"] section[lang="de"] { display: block; }
+.js[data-l="de"] nav a[data-l="de"] { font-weight: 700; text-decoration: underline; }
+.js[data-l="es"] section[lang="es"] { display: block; }
+.js[data-l="es"] nav a[data-l="es"] { font-weight: 700; text-decoration: underline; }
+.js[data-l="it"] section[lang="it"] { display: block; }
+.js[data-l="it"] nav a[data-l="it"] { font-weight: 700; text-decoration: underline; }
+.js[data-l="pt-BR"] section[lang="pt-BR"] { display: block; }
+.js[data-l="pt-BR"] nav a[data-l="pt-BR"] { font-weight: 700; text-decoration: underline; }
+.js[data-l="nl"] section[lang="nl"] { display: block; }
+.js[data-l="nl"] nav a[data-l="nl"] { font-weight: 700; text-decoration: underline; }
+.js[data-l="ja"] section[lang="ja"] { display: block; }
+.js[data-l="ja"] nav a[data-l="ja"] { font-weight: 700; text-decoration: underline; }
+.js[data-l="zh-Hans"] section[lang="zh-Hans"] { display: block; }
+.js[data-l="zh-Hans"] nav a[data-l="zh-Hans"] { font-weight: 700; text-decoration: underline; }
+.js[data-l="ko"] section[lang="ko"] { display: block; }
+.js[data-l="ko"] nav a[data-l="ko"] { font-weight: 700; text-decoration: underline; }
+
+nav a[data-l] { cursor: pointer; }
+.langues { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.accroche { font-size: 22px; line-height: 1.4; margin: 0 0 18px; }
+.bouton { display: inline-block; padding: 10px 22px; border: 2px solid var(--trait); border-radius: 8px; background: var(--texte); color: var(--fond); text-decoration: none; font-weight: 600; box-shadow: 4px 4px 0 var(--trait); }
+.bouton.off { background: var(--carte); color: var(--doux); }
+.fonctions { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 10px; }
+.fonctions div { border: 1.5px solid var(--trait); padding: 12px 14px; }
+.fonctions b { display: block; margin-bottom: 2px; }
+img.vue { width: 100%; height: auto; border: 2px solid var(--trait); box-shadow: 5px 5px 0 var(--trait); margin: 14px 0 6px; }
+footer { color: var(--doux); font-size: 14px; }
+.hero { font-size: 38px; line-height: 1.12; margin: 0 0 12px; text-wrap: balance; }
+.appels { display: flex; flex-wrap: wrap; gap: 16px 20px; margin: 18px 0 16px; }
+.bouton.second { background: var(--carte); color: var(--texte); }
+section h2:not(:first-child) { margin-top: 34px; }
+.fonctions.deux { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+#debut:not([hidden]) ~ .telecharger { display: none; }
+.fort { border-left: 5px solid var(--trait); padding: 2px 0 2px 16px; margin: 22px 0; }
+.lien { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+.debut { border: 2px solid var(--trait); padding: 10px 14px; font-weight: 600; }
+.debut a { font-weight: 400; }
+.jauge { display: none; gap: 6px; margin: 18px 0 4px; }
+.jauge i { flex: 1; height: 8px; border: 1.5px solid var(--trait); }
+.jauge i.ok { background: var(--trait); }
+.pas { border-top: 1.5px solid var(--trait); padding: 16px 0 20px; }
+.pas h3 { font: 700 24px "New York", Georgia, serif; margin: 2px 0 8px; }
+.pas:focus { outline: none; }
+.guide-js .jauge { display: flex; }
+.guide-js .pas { display: none; border-top: 0; }
+.guide-js .pas.ici { display: block; }
+.boutons { display: none; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.guide-js .boutons { display: flex; }
+button.bouton { font: 600 17px -apple-system, sans-serif; cursor: pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #2f7de1; outline-offset: 3px; }
+details { margin-top: 14px; }
+summary { cursor: pointer; font-weight: 600; }
+.mac { background: #dfe3ea; color: #111; border: 1.5px solid var(--trait); padding: 22px 14px; margin: 16px 0; display: flex; justify-content: center; font-size: 14px; line-height: 1.35; }
+.fen { background: #fff; border-radius: 12px; box-shadow: 0 6px 22px rgba(0,0,0,.25); padding: 18px; width: 100%; max-width: 280px; text-align: center; }
+.fen b { display: block; margin-bottom: 6px; }
+.fen p { margin: 0 0 12px; font-size: 12.5px; }
+.fen.large { max-width: 430px; text-align: left; }
+.b { display: block; border-radius: 7px; background: #e4e4e8; padding: 7px 10px; margin-top: 8px; text-align: center; }
+.b.non { color: #6b6b72; text-decoration: line-through; }
+.b.oui { background: #1768d6; color: #fff; font-weight: 600; outline: 3px solid #ffb000; outline-offset: 2px; }
+.rang { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rang .b { flex: none; margin: 0; }
+.glisse { display: flex; align-items: center; justify-content: space-around; gap: 10px; font-weight: 600; }
+.glisse span { text-align: center; }
+.glisse .icone { width: 60px; height: 60px; background: #fff; color: #111; border-color: #111; box-shadow: none; display: block; margin: 0 auto 6px; }
+.dossier { display: block; width: 64px; height: 48px; background: #6fb3ee; border-radius: 6px; margin: 6px auto 12px; outline: 3px solid #ffb000; outline-offset: 3px; }
+.fleche { font-size: 34px; }
+.mini { border-collapse: collapse; background: #fff; }
+.mini td { border: 1px solid #9aa; padding: 4px 12px; }
+.trace { outline: 2px dashed #111; outline-offset: 6px; }
+@media (max-width: 520px) { .hero { font-size: 30px; } section { padding: 18px 16px; } .rang { flex-direction: column; align-items: stretch; } }
+
+main { max-width: 900px; }
+.langues a[aria-current] { font-weight: 700; }
+.depot { display: block; border: 2px dashed var(--trait); padding: 30px 18px; text-align: center; margin: 18px 0 10px; cursor: pointer; }
+.depot.sur, .depot:focus-within { background: var(--fond); outline: 3px solid #2f7de1; outline-offset: 3px; }
+.depot b { display: block; font-size: 20px; }
+.depot input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.etat { min-height: 28px; font-weight: 600; }
+.barre { height: 8px; border: 1.5px solid var(--trait); margin: 6px 0 0; } .barre i { display: block; height: 100%; width: 0; background: var(--trait); }
+.deux-vues { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; margin-top: 10px; }
+.deux-vues > div { min-width: 0; }
+.deux-vues h3 { margin: 0 0 8px; }
+.deux-vues img { width: 100%; height: auto; border: 1.5px solid var(--trait); }
+.cadre { overflow-x: auto; border: 1.5px solid var(--trait); background: #fff; }
+.cellules { border-collapse: collapse; font: 15px/1.35 -apple-system, sans-serif; color: #111; min-width: 100%; }
+.cellules td { border: 1px solid #b9bec7; padding: 5px 9px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cellules td.n { text-align: right; }
+.cellules td.doute { background: #ffe29a; }
+.cellules td:focus { outline: 2px solid #2f7de1; outline-offset: -2px; }
+[hidden] { display: none !important; }
+@media (max-width: 720px) { .deux-vues { grid-template-columns: 1fr; } }
+</style><script>
+(function () {
+  var codes = ["en", "fr", "de", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "ko"], d = document.documentElement, l = null;
+  try { l = localStorage.getItem('kare-langue'); } catch (e) {}
+  if (codes.indexOf(l) < 0) {
+    var n = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+    l = 'en';
+    if (n.slice(0, 2) === 'zh') { if (!/hant|-tw|-hk|-mo/.test(n)) l = 'zh-Hans'; }
+    else if (n.slice(0, 2) === 'pt') l = 'pt-BR';
+    else if (codes.indexOf(n.slice(0, 2)) >= 0) l = n.slice(0, 2);
+  }
+  var h = (location.hash || '').replace('#', '');
+  if (codes.indexOf(h) >= 0) l = h;
+  d.classList.add('js'); d.setAttribute('data-l', l); d.lang = l;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-l]');
+    if (!a) return;
+    e.preventDefault();
+    var x = a.getAttribute('data-l'); d.setAttribute('data-l', x); d.lang = x;
+    try { localStorage.setItem('kare-langue', x); } catch (e2) {}
+  });
+})();
+</script><script>
+(function () {
+  var dmg = "https://github.com/DM-95870/kare-site/releases/download/v1.46/Kare-1.46.dmg", guides = {"en": "open-kare-first-time-mac.html", "fr": "installer-kare-mac.html", "de": "kare-installieren-mac.html", "es": "instalar-kare-mac.html", "it": "installare-kare-mac.html", "pt-BR": "instalar-kare-mac-pt.html", "nl": "kare-installeren-mac.html", "ja": "install-kare-mac-ja.html", "zh-Hans": "install-kare-mac-zh.html", "ko": "install-kare-mac-ko.html"}, d = document;
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.bouton');
+    if (!a || a.href !== dmg || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var s = a.closest('[lang]'), l = s && s !== d.documentElement ? s.lang : 'en';
+    e.preventDefault(); location.href = (guides[l] || guides.en) + '?dl=1';
+  });
+  d.addEventListener('DOMContentLoaded', function () {
+    var g = d.getElementById('guide'); if (!g) return;
+    var pas = [].slice.call(g.querySelectorAll('.pas')), j = g.querySelectorAll('.jauge i'), n = 0;
+    function montrer(k, viser) {
+      n = Math.max(0, Math.min(pas.length - 1, k));
+      pas.forEach(function (p, i) { p.classList.toggle('ici', i === n); });
+      [].forEach.call(j, function (x, i) { x.classList.toggle('ok', i <= n); });
+      g.querySelector('.telecharger').hidden = n > 0;
+      if (viser) { pas[n].focus({ preventScroll: true }); g.querySelector('.jauge').scrollIntoView({ block: 'start' }); }
+    }
+    g.classList.add('guide-js'); montrer(0, false);
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-pas]');
+      if (b) montrer(n + Number(b.getAttribute('data-pas')), true);
+    });
+    if (/[?&]dl=1/.test(location.search)) {
+      d.getElementById('debut').hidden = false;
+      history.replaceState(null, '', location.pathname);
+      setTimeout(function () { location.href = dmg; }, 700);
+    }
+  });
+})();
+</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dde7d107d53541c08e54434737170263"}'></script></head>
+<body><main>
+<header><svg class="icone" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><g fill="currentColor"><rect x="10" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="20" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="21" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="25" y="10" width="1" height="1"/><rect x="26" y="10" width="1" height="1"/><rect x="27" y="10" width="1" height="1"/><rect x="28" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="29" y="11" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="25" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/><rect x="29" y="12" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="27" y="13" width="1" height="1"/><rect x="29" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="4" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="21" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="25" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/><rect x="27" y="14" width="1" height="1"/><rect x="29" y="14" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="4" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="29" y="15" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="14" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="22" y="16" width="1" height="1"/><rect x="29" y="16" width="1" height="1"/><rect x="2" y="17" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="29" y="17" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="9" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="22" y="18" width="1" height="1"/><rect x="29" y="18" width="1" height="1"/><rect x="2" y="19" width="1" height="1"/><rect x="4" y="19" width="1" height="1"/><rect x="5" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="29" y="19" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="29" y="20" width="1" height="1"/><rect x="2" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="5" y="21" width="1" height="1"/><rect x="9" y="21" width="1" height="1"/><rect x="10" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="16" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="29" y="21" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="9" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="21" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="29" y="22" width="1" height="1"/><rect x="2" y="23" width="1" height="1"/><rect x="4" y="23" width="1" height="1"/><rect x="5" y="23" width="1" height="1"/><rect x="10" y="23" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="19" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="29" y="23" width="1" height="1"/><rect x="2" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="29" y="24" width="1" height="1"/><rect x="2" y="25" width="1" height="1"/><rect x="12" y="25" width="1" height="1"/><rect x="13" y="25" width="1" height="1"/><rect x="14" y="25" width="1" height="1"/><rect x="15" y="25" width="1" height="1"/><rect x="16" y="25" width="1" height="1"/><rect x="17" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="19" y="25" width="1" height="1"/><rect x="29" y="25" width="1" height="1"/><rect x="2" y="26" width="1" height="1"/><rect x="29" y="26" width="1" height="1"/><rect x="3" y="27" width="1" height="1"/><rect x="4" y="27" width="1" height="1"/><rect x="5" y="27" width="1" height="1"/><rect x="6" y="27" width="1" height="1"/><rect x="7" y="27" width="1" height="1"/><rect x="8" y="27" width="1" height="1"/><rect x="9" y="27" width="1" height="1"/><rect x="10" y="27" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="12" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="14" y="27" width="1" height="1"/><rect x="15" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/><rect x="18" y="27" width="1" height="1"/><rect x="19" y="27" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="22" y="27" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/><rect x="27" y="27" width="1" height="1"/><rect x="28" y="27" width="1" height="1"/></g></svg><div><h1>Kare</h1><p class="slogan">Capture, with care.</p></div></header>
+<nav class="langues"><a href="image-table-to-excel-online.html">English</a><a href="tableau-image-vers-excel-en-ligne.html" aria-current="page">Français</a></nav>
+<nav></nav>
+<div lang="fr">
+<section>
+<h2 class="hero">Un tableau en image ? Voyez‑le en cellules.</h2>
+<p class="accroche">Déposez une capture d’écran. Votre tableau revient en cellules, prêt pour Excel ou Numbers. Rien à installer, aucun compte.</p>
+<label class="depot" id="depot"><b>Déposez une image de tableau</b><span>ou cliquez pour la choisir, ou collez‑la avec ⌘V</span><input type="file" accept="image/*" id="fichier"></label>
+<p><button class="lien" id="exemple">Pas d’image sous la main ? Essayer avec un exemple</button></p>
+<p class="etat" id="etat" role="status" aria-live="polite"></p><div class="barre" id="barre" hidden><i></i></div>
+<noscript><p>Cette page a besoin de JavaScript pour lire l’image dans votre navigateur.</p></noscript>
+</section>
+<section id="resultat" hidden tabindex="-1">
+<h2>Votre tableau</h2>
+<p id="bilan"></p>
+<div class="deux-vues"><div><h3>Votre image</h3><img id="vue" alt=""></div><div><h3>En cellules</h3><div class="cadre"><table class="cellules" id="table"></table></div></div></div>
+<p class="appels"><button class="bouton" id="copier">Copier pour Excel ou Numbers</button></p>
+<p class="date">Ensuite, dans votre tableur : ⌘V.</p>
+</section>
+<section id="suite" hidden>
+<h2>Sur votre Mac, sans fichier à déposer</h2>
+<p>Kare fait cela directement sur l’écran : vous entourez un tableau dans un PDF, un site ou une vidéo, puis vous collez.</p>
+<p class="appels"><a class="bouton" id="telecharger" href="https://github.com/DM-95870/kare-site/releases/download/v1.46/Kare-1.46.dmg">Télécharger Kare pour Mac</a> <a class="bouton second" href="installer-kare-mac.html">Voir l’installation en 5 étapes</a></p>
+<p class="date">Essai gratuit de 14 jours, puis 1 € pour une licence à vie. macOS 14 ou plus récent, puce Apple.</p>
+</section>
+<p class="date">Votre image est lue par votre navigateur et n’est envoyée nulle part. Le lecteur de cette page n’est pas celui de l’app : les résultats peuvent différer. Cette page compte seulement combien de fois elle sert. <a href="essai/lecteur/LICENCES.txt">Lecteur de cette page : Tesseract.js, logiciel libre (licence Apache 2.0).</a></p>
+<footer><a href="index.html">Accueil</a> · <a href="tableaux.html">Tableaux des PDF</a> · <a href="copy-text-from-video-mac.html">Text from video (EN)</a> · <a href="textsniper-alternative.html">TextSniper alternative (EN)</a> · <a href="extract-text-from-image-mac.html">Extract text from an image (EN)</a> · <a href="tabelle-kopieren-mac.html">Tabelle kopieren (DE)</a> · <a href="copy-table-from-image-to-excel-mac.html">Table from an image to Excel (EN)</a> · <a href="scan-qr-code-from-screen-mac.html">Scan a QR code from the screen (EN)</a> · <a href="open-kare-first-time-mac.html">Install Kare (EN)</a> · <a href="assistance.html">Assistance</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="mentions.html">Mentions légales et conditions de vente</a> · <a href="mailto:kare.capture@gmail.com">kare.capture@gmail.com</a></footer>
+</div>
+<script type="application/json" id="textes">{"langue": "fr", "compteur": "https://kare-essais.goatcounter.com/count", "charge": "Préparation du lecteur, une seule fois…", "lit": "Lecture du tableau…", "rien": "Aucun tableau trouvé dans cette image. Il faut au moins deux colonnes et deux lignes, cadrées de près.", "erreur": "Cette image n’a pas pu être lue. Essayez une capture au format PNG ou JPEG.", "image": "Votre image", "bilan0": "{n} valeurs lues. Relisez-les avant de vous en servir.", "bilan1": "{n} valeurs lues, 1 à vérifier (en jaune). Cliquez dessus pour la corriger.", "bilan": "{n} valeurs lues, {d} à vérifier (en jaune). Cliquez dessus pour les corriger.", "copier": "Copier pour Excel ou Numbers", "copie": "Copié. Collez dans votre tableur.", "refus": "La copie a été refusée par le navigateur : sélectionnez le tableau et faites ⌘C."}</script>
+<script src="essai/lecteur/tesseract.min.js"></script><script src="essai/tableau.js"></script><script src="essai/page.js"></script>
+</main></body></html>
