@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="/apple-touch-icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://kare.dmparis.fr/install-kare-mac-ja.html"><title>MacにKareをインストールする方法（「Appleは検証できませんでした」）| Kare</title><meta name="description" content="MacにKareをインストールする手順を1つずつ案内します。macOSの表示、押すボタン、困ったときの対処がわかります。">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kare", "description": "Kare copies the text and tables of anything on your Mac's screen, ready to paste: one value per cell in Excel or Numbers. 100% on your Mac, no account.", "url": "https://kare.dmparis.fr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later (Apple silicon)", "inLanguage": ["en", "fr", "de", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "ko"], "downloadUrl": "https://github.com/DM-95870/kare-site/releases/download/v1.47/Kare-1.47.dmg", "offers": {"@type": "Offer", "price": "1", "priceCurrency": "EUR"}}</script><style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kare", "description": "Kare copies the text and tables of anything on your Mac's screen, ready to paste: one value per cell in Excel or Numbers. 100% on your Mac, no account.", "url": "https://kare.dmparis.fr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later (Apple silicon)", "inLanguage": ["en", "fr", "de", "es", "it", "pt-BR", "nl", "ja", "zh-Hans", "ko"], "downloadUrl": "https://github.com/DM-95870/kare-site/releases/download/v1.48/Kare-1.48.dmg", "offers": {"@type": "Offer", "price": "4.99", "priceCurrency": "EUR"}}</script><style>
 :root { --fond: #f4f4f6; --carte: #fff; --texte: #111; --doux: #555; --trait: #111; }
 @media (prefers-color-scheme: dark) { :root { --fond: #0d0d10; --carte: #18181c; --texte: #f2f2f2; --doux: #b0b0b8; --trait: #f2f2f2; } }
 * { box-sizing: border-box; }
@@ -122,7 +122,7 @@ summary { cursor: pointer; font-weight: 600; }
 })();
 </script><script>
 (function () {
-  var dmg = "https://github.com/DM-95870/kare-site/releases/download/v1.47/Kare-1.47.dmg", guides = {"en": "open-kare-first-time-mac.html", "fr": "installer-kare-mac.html", "de": "kare-installieren-mac.html", "es": "instalar-kare-mac.html", "it": "installare-kare-mac.html", "pt-BR": "instalar-kare-mac-pt.html", "nl": "kare-installeren-mac.html", "ja": "install-kare-mac-ja.html", "zh-Hans": "install-kare-mac-zh.html", "ko": "install-kare-mac-ko.html"}, d = document;
+  var dmg = "https://github.com/DM-95870/kare-site/releases/download/v1.48/Kare-1.48.dmg", guides = {"en": "open-kare-first-time-mac.html", "fr": "installer-kare-mac.html", "de": "kare-installieren-mac.html", "es": "instalar-kare-mac.html", "it": "installare-kare-mac.html", "pt-BR": "instalar-kare-mac-pt.html", "nl": "kare-installeren-mac.html", "ja": "install-kare-mac-ja.html", "zh-Hans": "install-kare-mac-zh.html", "ko": "install-kare-mac-ko.html"}, d = document;
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.bouton');
     if (!a || a.href !== dmg || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
@@ -159,10 +159,10 @@ summary { cursor: pointer; font-weight: 600; }
 <section>
 <div lang="ja" id="guide">
 <h2>Kareのインストール手順</h2>
-<p id="debut" class="debut" hidden>ダウンロードが始まります。 <a href="https://github.com/DM-95870/kare-site/releases/download/v1.47/Kare-1.47.dmg">ダウンロードされない場合：もう一度ダウンロード</a></p>
+<p id="debut" class="debut" hidden>ダウンロードが始まります。 <a href="https://github.com/DM-95870/kare-site/releases/download/v1.48/Kare-1.48.dmg">ダウンロードされない場合：もう一度ダウンロード</a></p>
 <p>KareはAppleの確認を受けていないため、初回はmacOSがブロックします。これは想定どおりの動作です。このページを開いたまま、5つの手順を進めてください。</p>
 <p class="date">Appleチップ（M1以降）を搭載したMacと、macOS 14以降が必要です。</p>
-<p class="telecharger"><a class="bouton" href="https://github.com/DM-95870/kare-site/releases/download/v1.47/Kare-1.47.dmg">Mac用Kareをダウンロード</a></p>
+<p class="telecharger"><a class="bouton" href="https://github.com/DM-95870/kare-site/releases/download/v1.48/Kare-1.48.dmg">Mac用Kareをダウンロード</a></p>
 <div class="jauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="pas" tabindex="-1">
 <span class="date">ステップ 1/5</span>
@@ -199,7 +199,7 @@ summary { cursor: pointer; font-weight: 600; }
 <p><kbd>⇧⌘2</kbd>を押して表を囲みます。画面収録の許可を求められたら、<b>Kare</b>をオンにして開き直し、もう一度<kbd>⇧⌘2</kbd>を押します。ExcelやNumbersに貼り付けます。</p>
 <div class="mac" aria-hidden="true"><table class="mini trace"><tr><td>Apples</td><td>12</td><td>36.00</td></tr><tr><td>Butter</td><td>10</td><td>45.00</td></tr></table></div>
 <p><a class="bouton" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_ScreenCapture">画面収録の設定を開く</a></p>
-<div class="boutons"><b>Kareのインストールが完了しました。14日間無料です。</b><button type="button" class="lien" data-pas="-1">戻る</button></div>
+<div class="boutons"><b>Kareのインストールが完了しました。表 10 個まで無料です。</b><button type="button" class="lien" data-pas="-1">戻る</button></div>
 <details><summary>うまくいかない場合</summary><p>囲んだ範囲を読み取るために、この許可が必要です。文字はMac上で読み取られ、どこにも送信されません。</p><p>解決しないときはご連絡ください。返信します： <a href="mailto:kare.capture@gmail.com?subject=Kare%20install%20-%20step%205">kare.capture@gmail.com</a></p></details>
 </div>
 </div>
